@@ -1,0 +1,43 @@
+@baseUrl = http://localhost:5000
+
+### GET all PCs
+GET {{baseUrl}}/api/pcs
+Accept: application/json
+
+### GET PC with components (id=1)
+GET {{baseUrl}}/api/pcs/1/components
+Accept: application/json
+
+### GET PC with components (id=999 - expect 404)
+GET {{baseUrl}}/api/pcs/999/components
+Accept: application/json
+
+### POST - create new PC
+POST {{baseUrl}}/api/pcs
+Content-Type: application/json
+
+{
+  "name": "Gaming Beast X",
+  "weight": 12.5,
+  "warranty": 36,
+  "createdAt": "2026-05-08T09:00:00",
+  "stock": 5
+}
+
+### PUT - update PC (id=1)
+PUT {{baseUrl}}/api/pcs/1
+Content-Type: application/json
+
+{
+  "name": "Gaming Beast X Pro",
+  "weight": 13.0,
+  "warranty": 48,
+  "createdAt": "2026-05-08T09:00:00",
+  "stock": 3
+}
+
+### DELETE - remove PC (id=3)
+DELETE {{baseUrl}}/api/pcs/3
+
+### DELETE - remove non-existing PC (expect 404)
+DELETE {{baseUrl}}/api/pcs/999
